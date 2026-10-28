@@ -1,0 +1,11 @@
+node_modules/
+.gradle/
+**/build/
+dist/
+*.jks
+*.keystore
+google-services.json
+.DS_Store
+
+# Remainder: .github/workflows/ios-build.yml is held locally — the pre-existing gh token lacks the workflow scope and no new auth flow may be started
+.github/workflows/

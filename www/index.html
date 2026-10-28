@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Plaza de la Luna</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0C3B3C; color:#f5f2ea; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; text-align:center; padding:24px; }
+  img { width:120px; height:120px; border-radius:24px; }
+  h1 { font-size:22px; margin:20px 0 6px; font-weight:600; }
+  p { color:#cfe3dd; font-size:15px; line-height:1.45; margin:4px 0; max-width:32ch; }
+  a { color:#ffd98a; text-decoration:none; font-weight:600; }
+</style>
+</head>
+<body>
+  <img src="icon.png" alt="Plaza de la Luna">
+  <h1>Plaza de la Luna</h1>
+  <p>Juan Dolio, República Dominicana</p>
+  <p id="status">Conectando con plazadelaluna.com…</p>
+  <p><a href="https://plazadelaluna.com">Abrir Plaza de la Luna</a></p>
+  <noscript><p>Esta aplicación necesita JavaScript activado.</p></noscript>
+  <script>
+    // Boot/offline fallback shell: when the live site is reachable, go there.
+    // In live-URL mode (capacitor.config.ts server.url) Capacitor loads the
+    // hosted site directly and this file is only the offline safety net.
+    fetch('https://plazadelaluna.com', { mode: 'no-cors' })
+      .then(function () { window.location.replace('https://plazadelaluna.com'); })
+      .catch(function () {
+        document.getElementById('status').textContent =
+          'Parece que no hay conexión. Plaza de la Luna necesita internet — revisa tu red y vuelve a abrir la aplicación.';
+      });
+  </script>
+</body>
+</html>
